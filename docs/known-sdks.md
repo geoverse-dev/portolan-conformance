@@ -10,12 +10,15 @@ Each SDK pins a conformance revision in its own CI workflow.
 
 ## SDK status
 
-The following releases pin `portolan-conformance` `v0.4.0`.
+The following releases and immutable candidates use the `v0.4.0` contract.
 
-| SDK | Release | Read | Resource resolution | Compatibility | Write | Metadata validation | Local command |
+| SDK | Revision | Read | Resource resolution | Compatibility | Write | Metadata validation | Local command |
 |---|---|---:|---:|---:|---:|---:|---|
-| [`portolan-python`](https://github.com/geoverse-dev/portolan-python) | `v1.0.0rc4` | 31/31 | 8/8 | 6/6 | 44/44 | Use Rashid | `make check-conformance` |
-| [`portolan-java`](https://github.com/geoverse-dev/portolan-java) | `v1.0.0-RC3` | 31/31 | 8/8 | 6/6 | 44/44 | 8/8 | `make check-conformance` |
+| [`portolan-python`](https://github.com/geoverse-dev/portolan-python) | `v1.0.0rc4` | 31/31 | 12/12 | 6/6 | 44/44 | Use Rashid | `make check-conformance` |
+| [`portolan-java`](https://github.com/geoverse-dev/portolan-java) | `v1.0.0-RC3` | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make check-conformance` |
+| [`portolan-typescript`](https://github.com/geoverse-dev/portolan-typescript) | `901a1af` candidate | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make conformance` |
+| [`portolan-rust`](https://github.com/geoverse-dev/portolan-rust) | `5e95d5f` candidate | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make conformance` |
+| [`portolan-c`](https://github.com/geoverse-dev/portolan-c) | `b9a4a19` candidate | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make conformance` |
 
 A profile pass applies only to the cases in the pinned conformance revision.
 It does not prove full Portolan catalog conformance.
@@ -37,7 +40,7 @@ It writes one JSON report for each profile.
 
 The read profile has 31 cases.
 It covers nested items, redirects, strict JSON types, cycles, and duplicate IDs.
-Resource Resolution has eight deterministic HTTP cases.
+Resource Resolution has 12 deterministic HTTP cases.
 Compatibility has six Portolan 0.2.0 and 0.3.0 read cases.
 The write profile has 44 cases.
 It covers deterministic plans, round trips, complete structural links, and
@@ -103,6 +106,22 @@ make check-conformance \
 ```
 
 `make check-conformance-all` is an explicit alias for the same five-profile check.
+
+## Validate the TypeScript, Rust, and C candidates
+
+The candidate SDKs pin Conformance revision
+`0f7f1b1c20be80e7705b2fe1a6e32b6ef26379a9`. This revision contains the
+`v0.4.0` contract.
+
+Run the complete TypeScript, Rust, or C contract:
+
+```bash
+make conformance
+```
+
+Each command runs all five profiles. The C adapter invokes the exported C ABI.
+The C implementation delegates domain behavior to the pinned Rust SDK.
+These candidates are not published packages or releases.
 
 ## Add another SDK
 
