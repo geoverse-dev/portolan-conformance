@@ -1,0 +1,1 @@
+{"id":"T08","operation":"collections_tolerant","uri":"${CATALOGS}/cycle/catalog.json","tags":["traversal-resilience-v1","tolerant","cycle"],"expected":{"status":"ok","result":{"profile_version":"1","entries":[{"id":"a","uri":"${CATALOGS}/cycle/a.json"}],"diagnostics":[],"complete":true}}}

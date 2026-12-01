@@ -6,12 +6,14 @@ import json
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
+from urllib.parse import urlsplit
 
 PROTOCOL_VERSION = "1"
 METADATA_VALIDATION_OPERATION = "validate_metadata"
 WRITE_OPERATION = "plan_write"
 EDIT_OPERATION = "edit_plan"
 ROUNDTRIP_OPERATION = "roundtrip"
+TOLERANT_COLLECTIONS_OPERATION = "collections_tolerant"
 READ_OPERATIONS = frozenset(
     {
         "inspect",
@@ -29,9 +31,11 @@ OPERATIONS = READ_OPERATIONS | {
     WRITE_OPERATION,
     EDIT_OPERATION,
     ROUNDTRIP_OPERATION,
+    TOLERANT_COLLECTIONS_OPERATION,
 }
 VALIDATION_PROFILE_VERSION = "1"
 WRITE_PROFILE_VERSION = "1.1"
+TRAVERSAL_PROFILE_VERSION = "1"
 
 
 @dataclass(frozen=True)
@@ -63,6 +67,8 @@ class Case:
             raise ValueError(f"{path}: read cases require uri and no input")
         if data["operation"] == METADATA_VALIDATION_OPERATION:
             validate_metadata_response(data["expected"])
+        if data["operation"] == TOLERANT_COLLECTIONS_OPERATION:
+            validate_traversal_response(data["expected"])
         return cls(
             id=data["id"],
             operation=data["operation"],
@@ -188,6 +194,73 @@ def validate_write_response(response: dict[str, Any]) -> None:
         keys.append(key)
     if keys != sorted(keys) or len(keys) != len(set(keys)):
         raise ValueError("write operations must have sorted unique keys")
+
+
+def validate_traversal_response(response: dict[str, Any]) -> None:
+    """Validate Traversal Resilience Profile v1 adapter responses."""
+    if response.get("status") == "error":
+        error = response.get("error")
+        if (
+            not isinstance(error, dict)
+            or set(error) != {"code"}
+            or error["code"]
+            not in {"INVALID_JSON", "NOT_FOUND", "READ_ERROR", "UNSUPPORTED_PROTOCOL"}
+        ):
+            raise ValueError("invalid traversal root error")
+        return
+    if response.get("status") != "ok":
+        raise ValueError("traversal response status must be ok or error")
+    result = response.get("result")
+    required = {"profile_version", "entries", "diagnostics", "complete"}
+    if not isinstance(result, dict) or set(result) != required:
+        raise ValueError("invalid traversal result fields")
+    if result["profile_version"] != TRAVERSAL_PROFILE_VERSION:
+        raise ValueError("unsupported traversal profile version")
+    if not isinstance(result["complete"], bool):
+        raise TypeError("complete must be a boolean")
+    entries = result["entries"]
+    if not isinstance(entries, list):
+        raise TypeError("entries must be an array")
+    for entry in entries:
+        if (
+            not isinstance(entry, dict)
+            or set(entry) != {"id", "uri"}
+            or not all(isinstance(entry[field], str) and entry[field] for field in entry)
+        ):
+            raise ValueError("invalid traversal entry")
+    diagnostics = result["diagnostics"]
+    if not isinstance(diagnostics, list):
+        raise TypeError("diagnostics must be an array")
+    required_diagnostic = {
+        "code",
+        "reference",
+        "parent_reference",
+        "operation",
+        "message",
+    }
+    for diagnostic in diagnostics:
+        if not isinstance(diagnostic, dict) or set(diagnostic) != required_diagnostic:
+            raise ValueError("invalid traversal diagnostic fields")
+        if diagnostic["code"] not in {
+            "INVALID_JSON",
+            "NOT_FOUND",
+            "READ_ERROR",
+            "TRAVERSAL_LIMIT",
+            "UNSUPPORTED_PROTOCOL",
+            "UNEXPECTED_DOCUMENT_TYPE",
+        }:
+            raise ValueError("invalid traversal diagnostic code")
+        if diagnostic["operation"] != "read_child":
+            raise ValueError("invalid traversal diagnostic operation")
+        for field in ("reference", "parent_reference", "message"):
+            if not isinstance(diagnostic[field], str) or not diagnostic[field]:
+                raise ValueError(f"diagnostic {field} must be a non-empty string")
+        for field in ("reference", "parent_reference"):
+            parts = urlsplit(diagnostic[field])
+            if parts.username or parts.password or parts.query or parts.fragment:
+                raise ValueError("diagnostic references must not expose credentials or query data")
+    if diagnostics and result["complete"]:
+        raise ValueError("complete must be false when diagnostics are present")
 
 
 def _safe_output_key(value: object) -> bool:

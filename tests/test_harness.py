@@ -273,6 +273,83 @@ def test_compatibility_profile_has_version_matrix():
     )
 
 
+def test_traversal_resilience_profile_has_complete_case_matrix():
+    cases = load_cases(ROOT / "fixtures/traversal/cases")
+
+    assert [case.id for case in cases] == [f"T{number:02d}" for number in range(1, 9)]
+    assert {case.operation for case in cases} == {"collections", "collections_tolerant"}
+    assert all("traversal-resilience-v1" in case.tags for case in cases)
+
+
+def test_traversal_response_requires_complete_structured_diagnostics():
+    from portolan_conformance.protocol import validate_traversal_response
+
+    validate_traversal_response(
+        {
+            "status": "ok",
+            "result": {
+                "profile_version": "1",
+                "entries": [],
+                "diagnostics": [
+                    {
+                        "code": "NOT_FOUND",
+                        "reference": "file:///missing.json",
+                        "parent_reference": "file:///catalog.json",
+                        "operation": "read_child",
+                        "message": "Linked document was not found",
+                    }
+                ],
+                "complete": False,
+            },
+        }
+    )
+    with pytest.raises(ValueError, match="complete must be false"):
+        validate_traversal_response(
+            {
+                "status": "ok",
+                "result": {
+                    "profile_version": "1",
+                    "entries": [],
+                    "diagnostics": [
+                        {
+                            "code": "NOT_FOUND",
+                            "reference": "file:///missing.json",
+                            "parent_reference": "file:///catalog.json",
+                            "operation": "read_child",
+                            "message": "Linked document was not found",
+                        }
+                    ],
+                    "complete": True,
+                },
+            }
+        )
+
+
+def test_cli_selects_traversal_resilience_profile(monkeypatch):
+    seen = []
+
+    def fake_invoke(command, operation, uri, *, timeout):
+        seen.append((operation, uri))
+        return {"status": "error", "error": {"code": "NOT_FOUND"}}
+
+    monkeypatch.setattr("portolan_conformance.cli.invoke", fake_invoke)
+    assert (
+        main(
+            [
+                "run",
+                "--adapter",
+                "unused",
+                "--profile",
+                "traversal-resilience",
+                "--tag",
+                "root-error",
+            ]
+        )
+        == 0
+    )
+    assert seen
+
+
 def test_cli_selects_resource_resolution_profile(monkeypatch):
     seen = []
 

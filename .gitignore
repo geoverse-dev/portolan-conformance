@@ -6,3 +6,4 @@ dist/
 report.json
 resource-resolution-report.json
 compatibility-report.json
+traversal-resilience-report.json

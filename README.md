@@ -40,6 +40,9 @@ The [Metadata Validation Profile](docs/metadata-validation-profile.md) defines a
 It covers version-specific Portolan 0.2.0 and 0.3.0 behavior.
 
 The [Resource Resolution Profile v1](docs/resource-resolution-profile.md) checks deterministic HTTP transport and URI resolution behavior.
+
+The [Traversal Resilience Profile v1](docs/traversal-resilience-profile.md)
+checks strict failure and explicit tolerant traversal with partial results.
 The [Compatibility Profile v1](docs/compatibility-profile.md) protects read behavior across Portolan 0.2.0 and 0.3.0 documents.
 
 The [SDK Write Profile v1.1](docs/write-profile.md) defines storage-independent authoring plans.

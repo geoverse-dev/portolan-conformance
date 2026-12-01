@@ -12,9 +12,11 @@ from .fixture_server import fixture_http_server
 from .protocol import (
     METADATA_VALIDATION_OPERATION,
     WRITE_OPERATION,
+    TOLERANT_COLLECTIONS_OPERATION,
     load_cases,
     validate_metadata_response,
     validate_write_response,
+    validate_traversal_response,
 )
 from .runner import AdapterFailure, compare, invoke
 
@@ -42,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
             "compatibility",
             "metadata-validation",
             "write",
+            "traversal-resilience",
         ),
         default="read",
         help="Behavior profile to run",
@@ -68,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
         profile_root /= "resolution"
     elif args.profile == "compatibility":
         profile_root /= "compatibility"
+    elif args.profile == "traversal-resilience":
+        profile_root /= "traversal"
     cases_root = args.cases or profile_root / "cases"
     catalogs_root = args.catalogs or profile_root / "catalogs"
     cases = load_cases(cases_root)
@@ -104,6 +109,11 @@ def main(argv: list[str] | None = None) -> int:
                 if case.operation == WRITE_OPERATION:
                     try:
                         validate_write_response(actual)
+                    except (TypeError, ValueError) as exc:
+                        raise AdapterFailure(str(exc)) from exc
+                if case.operation == TOLERANT_COLLECTIONS_OPERATION:
+                    try:
+                        validate_traversal_response(actual)
                     except (TypeError, ValueError) as exc:
                         raise AdapterFailure(str(exc)) from exc
                 expected = json.loads(

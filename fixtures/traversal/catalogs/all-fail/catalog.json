@@ -1,0 +1,1 @@
+{"type":"Catalog","stac_version":"1.1.0","id":"all-fail","links":[{"rel":"child","href":"missing.json"},{"rel":"child","href":"broken.json"}]}

@@ -1,0 +1,1 @@
+{"type":"Catalog","stac_version":"1.1.0","id":"malformed","links":[{"rel":"child","href":"a.json"},{"rel":"child","href":"broken.json"},{"rel":"child","href":"c.json"}]}

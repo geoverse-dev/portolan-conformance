@@ -1,0 +1,1 @@
+{"id":"T01","operation":"collections","uri":"${CATALOGS}/mixed/catalog.json","tags":["traversal-resilience-v1","strict","smoke"],"expected":{"status":"error","error":{"code":"NOT_FOUND"}}}

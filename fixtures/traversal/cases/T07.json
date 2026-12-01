@@ -1,0 +1,1 @@
+{"id":"T07","operation":"collections_tolerant","uri":"${CATALOGS}/missing/catalog.json","tags":["traversal-resilience-v1","tolerant","root-error"],"expected":{"status":"error","error":{"code":"NOT_FOUND"}}}

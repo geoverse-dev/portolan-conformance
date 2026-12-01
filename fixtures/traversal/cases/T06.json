@@ -1,0 +1,1 @@
+{"id":"T06","operation":"collections_tolerant","uri":"${CATALOGS}/empty/catalog.json","tags":["traversal-resilience-v1","tolerant","smoke"],"expected":{"status":"ok","result":{"profile_version":"1","entries":[],"diagnostics":[],"complete":true}}}

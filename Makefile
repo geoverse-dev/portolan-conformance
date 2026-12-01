@@ -1,4 +1,4 @@
-.PHONY: help setup test check check-reference check-reference-read check-reference-resolution check-reference-compatibility
+.PHONY: help setup test check check-reference check-reference-read check-reference-resolution check-reference-compatibility check-reference-traversal
 
 UV ?= uv
 REFERENCE_REPORT ?= report.json
@@ -30,6 +30,12 @@ check-reference-compatibility:
 		--adapter '$(UV) run python -m portolan_conformance.reference_adapter' \
 		--report 'compatibility-report.json'
 
-check-reference: check-reference-read check-reference-resolution check-reference-compatibility
+check-reference-traversal:
+	$(UV) run --extra test portolan-conformance run \
+		--profile traversal-resilience \
+		--adapter '$(UV) run python -m portolan_conformance.reference_adapter' \
+		--report 'traversal-resilience-report.json'
+
+check-reference: check-reference-read check-reference-resolution check-reference-compatibility check-reference-traversal
 
 check: test check-reference
