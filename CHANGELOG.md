@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add Write Profile v1.2 with numeric fidelity and graph safety cases W37–W40.
+- Require planners to replace stale managed structural links while preserving
+  opaque links and metadata.
 - Add basic resource-resolution coverage for truncated JSON and unexpected media types.
 - Add finite-depth traversal and fixture-root containment cases.
 - Add a deterministic delayed-response primitive without defining a public SDK timeout API.

@@ -1,0 +1,41 @@
+{
+  "id": "W40",
+  "description": "Planning replaces stale managed structural links and preserves other links",
+  "operation": "plan_write",
+  "tags": ["write", "profile-1.2", "structural-links", "opaque-metadata"],
+  "input": {
+    "spec_version": "0.3.0",
+    "documents": [
+      {
+        "key": "catalog.json",
+        "document": {
+          "type": "Catalog",
+          "stac_version": "1.1.0",
+          "id": "demo",
+          "title": "Demo",
+          "description": "Catalog",
+          "links": [
+            {"rel": "self", "href": "stale.json", "type": "text/plain"},
+            {"rel": "root", "href": "stale-root.json"},
+            {"rel": "alternate", "href": "https://example.test/catalog.json", "x-vendor": true}
+          ],
+          "x-vendor": {"keep": true}
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "ok",
+    "result": {
+      "profile_version": "1.2",
+      "spec_version": "0.3.0",
+      "operations": [
+        {
+          "kind": "put",
+          "key": "catalog.json",
+          "content": "{\"description\":\"Catalog\",\"id\":\"demo\",\"links\":[{\"href\":\"https://example.test/catalog.json\",\"rel\":\"alternate\",\"x-vendor\":true},{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Demo\",\"type\":\"Catalog\",\"x-vendor\":{\"keep\":true}}\n"
+        }
+      ]
+    }
+  }
+}

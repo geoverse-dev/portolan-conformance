@@ -1,4 +1,4 @@
-# SDK Write Profile v1.1
+# SDK Write Profile v1.2
 
 This profile tests portable SDK behavior for in-memory catalog authoring.
 It is a behavioral contract, not a normative Portolan validator.
@@ -34,15 +34,23 @@ on generated `item` links, and copy-on-write documentation editing. A generated
 item link uses the managed document's explicit `link_title` when the item has no
 `properties.title`.
 
-The complete profile contains 44 cases: W01–W36 and R01–R08.
+Version 1.2 adds W37–W40. These cases preserve integers beyond the standard
+64-bit range, reject disconnected and cyclic authoring graphs, replace stale
+managed structural links, and preserve opaque links and metadata.
+
+The complete profile contains 48 cases: W01–W40 and R01–R08.
 
 ## Adapter request
 
 The adapter receives one JSON object on standard input:
 
 ```json
-{"protocol_version":"1","operation":"plan_write","input":{"spec_version":"0.3.0","documents":[]}}
+{"protocol_version":"1","profile_version":"1.2","operation":"plan_write","input":{"spec_version":"0.3.0","documents":[]}}
 ```
+
+The runner sends `profile_version` for write operations. An adapter that also
+supports an older pinned runner can default a missing value to the older
+profile it implements.
 
 Each document entry contains a logical `key` and a STAC `document` object.
 A nested entry also identifies its `parent_key` and structural `relation`.
@@ -53,7 +61,7 @@ Documentation entries contain caller-supplied content and an owning document key
 A successful response contains an ordered operation list:
 
 ```json
-{"status":"ok","result":{"profile_version":"1.1","spec_version":"0.3.0","operations":[{"kind":"put","key":"catalog.json","content":"{}\n"}]}}
+{"status":"ok","result":{"profile_version":"1.2","spec_version":"0.3.0","operations":[{"kind":"put","key":"catalog.json","content":"{}\n"}]}}
 ```
 
 Operation keys must be unique, sorted, relative POSIX paths.

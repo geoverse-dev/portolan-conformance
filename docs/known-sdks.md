@@ -42,9 +42,10 @@ The read profile has 31 cases.
 It covers nested items, redirects, strict JSON types, cycles, and duplicate IDs.
 Resource Resolution has 12 deterministic HTTP cases.
 Compatibility has six Portolan 0.2.0 and 0.3.0 read cases.
-The write profile has 44 cases.
+The pinned write profile has 44 cases.
 It covers deterministic plans, round trips, complete structural links, and
-caller-managed `README.md` and `AGENTS.md` files.
+caller-managed `README.md` and `AGENTS.md` files. Write Profile v1.2 adds four
+cases, but the listed SDK releases do not claim that profile yet.
 Neither profile validates a catalog against the Portolan specification.
 Python applications use Rashid for normative validation.
 `portolan-python` does not duplicate Rashid's rules.

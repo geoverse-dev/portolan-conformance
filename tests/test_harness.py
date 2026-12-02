@@ -10,6 +10,7 @@ import pytest
 from portolan_conformance.cli import main
 from portolan_conformance.fixture_server import fixture_http_server
 from portolan_conformance.protocol import (
+    Case,
     METADATA_VALIDATION_OPERATION,
     WRITE_OPERATION,
     load_cases,
@@ -221,6 +222,51 @@ def test_write_profile_v1_1_has_structural_and_documentation_cases():
     )
 
 
+def test_write_profile_v1_2_has_numeric_and_graph_safety_cases():
+    cases = {case.id: case for case in load_cases(ROOT / "fixtures/writing/cases")}
+
+    assert all(f"W{number:02d}" in cases for number in range(37, 41))
+    assert all(
+        "profile-1.2" in cases[case_id].tags
+        for case_id in [f"W{number:02d}" for number in range(37, 41)]
+    )
+    assert cases["W37"].input["documents"][0]["document"]["x-large"] == 184467440737095516160
+
+
+def test_cli_sends_write_profile_version(monkeypatch):
+    case = Case.from_path(ROOT / "fixtures/writing/cases/W37.json")
+    seen = []
+
+    def fake_invoke(
+        command,
+        operation,
+        uri=None,
+        *,
+        input_value=None,
+        profile_version=None,
+        timeout,
+    ):
+        seen.append((operation, profile_version, input_value))
+        return case.expected
+
+    monkeypatch.setattr("portolan_conformance.cli.invoke", fake_invoke)
+    assert (
+        main(
+            [
+                "run",
+                "--adapter",
+                "unused",
+                "--profile",
+                "write",
+                "--tag",
+                "numeric-fidelity",
+            ]
+        )
+        == 0
+    )
+    assert seen == [(WRITE_OPERATION, "1.2", case.input)]
+
+
 def test_write_profile_expected_responses_have_valid_shape():
     for case in load_cases(ROOT / "fixtures/writing/cases"):
         if case.operation == WRITE_OPERATION:
@@ -233,7 +279,7 @@ def test_write_response_rejects_unsafe_or_unsorted_operations():
             {
                 "status": "ok",
                 "result": {
-                    "profile_version": "1.1",
+                    "profile_version": "1.2",
                     "spec_version": "0.3.0",
                     "operations": [{"kind": "put", "key": "../catalog.json", "content": "{}\n"}],
                 },
@@ -245,7 +291,7 @@ def test_write_response_rejects_unsafe_or_unsorted_operations():
             {
                 "status": "ok",
                 "result": {
-                    "profile_version": "1.1",
+                    "profile_version": "1.2",
                     "spec_version": "0.3.0",
                     "operations": [
                         {"kind": "put", "key": "z.json", "content": "{}\n"},

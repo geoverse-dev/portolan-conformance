@@ -10,8 +10,11 @@ from pathlib import Path
 
 from .fixture_server import fixture_http_server
 from .protocol import (
+    EDIT_OPERATION,
     METADATA_VALIDATION_OPERATION,
+    ROUNDTRIP_OPERATION,
     WRITE_OPERATION,
+    WRITE_PROFILE_VERSION,
     TOLERANT_COLLECTIONS_OPERATION,
     TOLERANT_ITEMS_OPERATION,
     load_cases,
@@ -100,6 +103,12 @@ def main(argv: list[str] | None = None) -> int:
                         command,
                         case.operation,
                         input_value=case.input,
+                        profile_version=(
+                            WRITE_PROFILE_VERSION
+                            if case.operation
+                            in {WRITE_OPERATION, EDIT_OPERATION, ROUNDTRIP_OPERATION}
+                            else None
+                        ),
                         timeout=args.timeout,
                     )
                 if case.operation == METADATA_VALIDATION_OPERATION:

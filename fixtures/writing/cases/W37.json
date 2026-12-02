@@ -1,0 +1,37 @@
+{
+  "id": "W37",
+  "description": "Large JSON integers retain their exact lexical value",
+  "operation": "plan_write",
+  "tags": ["write", "profile-1.2", "numeric-fidelity"],
+  "input": {
+    "spec_version": "0.3.0",
+    "documents": [
+      {
+        "key": "catalog.json",
+        "document": {
+          "type": "Catalog",
+          "stac_version": "1.1.0",
+          "id": "numbers",
+          "title": "Numbers",
+          "description": "Numeric fidelity",
+          "links": [],
+          "x-large": 184467440737095516160
+        }
+      }
+    ]
+  },
+  "expected": {
+    "status": "ok",
+    "result": {
+      "profile_version": "1.2",
+      "spec_version": "0.3.0",
+      "operations": [
+        {
+          "kind": "put",
+          "key": "catalog.json",
+          "content": "{\"description\":\"Numeric fidelity\",\"id\":\"numbers\",\"links\":[{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Numbers\",\"type\":\"Catalog\",\"x-large\":184467440737095516160}\n"
+        }
+      ]
+    }
+  }
+}

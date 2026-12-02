@@ -1,0 +1,20 @@
+{
+  "id": "W38",
+  "description": "A document disconnected from the root fails preflight",
+  "operation": "plan_write",
+  "tags": ["write", "profile-1.2", "graph-topology"],
+  "input": {
+    "spec_version": "0.3.0",
+    "documents": [
+      {
+        "key": "catalog.json",
+        "document": {"type": "Catalog", "stac_version": "1.1.0", "id": "root", "title": "Root", "description": "Root", "links": []}
+      },
+      {
+        "key": "orphan/catalog.json",
+        "document": {"type": "Catalog", "stac_version": "1.1.0", "id": "orphan", "title": "Orphan", "description": "Orphan", "links": []}
+      }
+    ]
+  },
+  "expected": {"status": "error", "error": {"code": "INVALID_REQUEST"}}
+}

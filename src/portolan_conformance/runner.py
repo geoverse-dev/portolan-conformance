@@ -15,6 +15,7 @@ def invoke(
     uri: str | None = None,
     *,
     input_value: dict[str, Any] | None = None,
+    profile_version: str | None = None,
     timeout: float = 15.0,
 ) -> dict[str, Any]:
     request: dict[str, Any] = {"protocol_version": "1", "operation": operation}
@@ -22,6 +23,8 @@ def invoke(
         request["uri"] = uri
     if input_value is not None:
         request["input"] = input_value
+    if profile_version is not None:
+        request["profile_version"] = profile_version
     try:
         proc = subprocess.run(command, input=json.dumps(request) + "\n", text=True,
                               capture_output=True, timeout=timeout, check=False,
