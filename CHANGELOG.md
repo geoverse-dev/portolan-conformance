@@ -2,9 +2,23 @@
 
 ## Unreleased
 
+- No unreleased changes.
+
+## 0.7.0 — 2026-12-02
+
 - Add Write Profile v1.2 with numeric fidelity and graph safety cases W37–W40.
 - Require planners to replace stale managed structural links while preserving
   opaque links and metadata.
+
+## 0.6.0 — 2026-12-02
+
+- Extend Traversal Resilience Profile v1 to tolerant recursive item traversal.
+- Add strict and tolerant item cases T09–T10.
+
+## 0.5.0 — 2026-12-01
+
+- Add Traversal Resilience Profile v1 with eight deterministic collection cases.
+- Define partial results, diagnostics, completeness, limits, and redaction.
 - Add basic resource-resolution coverage for truncated JSON and unexpected media types.
 - Add finite-depth traversal and fixture-root containment cases.
 - Add a deterministic delayed-response primitive without defining a public SDK timeout API.
