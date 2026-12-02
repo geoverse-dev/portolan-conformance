@@ -3,9 +3,10 @@
 This profile tests how an SDK traverses a catalog when a linked child fails.
 It defines SDK behavior. It does not add rules to the Portolan specification.
 
-The existing `collections` operation remains strict. A failed child makes that
-operation fail as before. The `collections_tolerant` operation keeps results
-from independent branches and returns structured diagnostics.
+The existing `collections` and `items_recursive` operations remain strict. A
+failed linked document makes those operations fail as before. The
+`collections_tolerant` and `items_recursive_tolerant` operations keep results
+from independent branches and return structured diagnostics.
 
 ## Response
 
@@ -25,9 +26,10 @@ partial response.
 
 ## Cases
 
-The eight cases cover strict regression, a missing child, malformed JSON, a
+The ten cases cover strict regression, a missing child, malformed JSON, a
 nested failure, total child failure, an empty catalog, root failure, and a
-cycle. Fixtures use local files and require no public network service.
+cycle. They also cover strict and tolerant recursive item traversal. Fixtures
+use local files and require no public network service.
 
 Traversal budgets and reference allowlists remain SDK configuration. SDK tests
 must cover those controls. This profile does not require identical public API

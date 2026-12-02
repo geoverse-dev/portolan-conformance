@@ -107,6 +107,64 @@ def tolerant_collections(doc: dict, uri: str) -> dict:
     }
 
 
+def tolerant_items_recursive(doc: dict, uri: str) -> dict:
+    entries = []
+    diagnostics = []
+    visited = set()
+    messages = {
+        "NOT_FOUND": "Linked document was not found",
+        "INVALID_JSON": "Linked document contains invalid JSON",
+        "READ_ERROR": "Linked document could not be read",
+        "UNSUPPORTED_PROTOCOL": "Linked document uses an unsupported protocol",
+    }
+
+    def read_link(target: str, parent: str, operation: str):
+        try:
+            return read_document(target)
+        except (LookupError, ValueError, OSError) as exc:
+            code = str(exc)
+            if code not in messages:
+                code = "READ_ERROR"
+            diagnostics.append(
+                {
+                    "code": code,
+                    "reference": target,
+                    "parent_reference": parent,
+                    "operation": operation,
+                    "message": messages[code],
+                }
+            )
+            return None
+
+    def walk(current: dict, base: str) -> None:
+        if base in visited:
+            return
+        visited.add(base)
+        for link in current.get("links", []):
+            relation = link.get("rel")
+            if relation not in {"child", "item"}:
+                continue
+            target = urljoin(base, link["href"])
+            operation = "read_item" if relation == "item" else "read_child"
+            loaded = read_link(target, base, operation)
+            if loaded is None:
+                continue
+            child, final_uri = loaded
+            if relation == "item":
+                if child.get("type") == "Feature":
+                    entries.append({"id": child["id"], "uri": final_uri})
+                continue
+            if child.get("type") == "Catalog":
+                walk(child, final_uri)
+
+    walk(doc, uri)
+    return {
+        "profile_version": "1",
+        "entries": entries,
+        "diagnostics": diagnostics,
+        "complete": not diagnostics,
+    }
+
 def main() -> int:
     try:
         request = json.loads(sys.stdin.readline())
@@ -121,6 +179,8 @@ def main() -> int:
             result = {"document": doc}
         elif op == "collections_tolerant":
             result = tolerant_collections(doc, uri)
+        elif op == "items_recursive_tolerant":
+            result = tolerant_items_recursive(doc, uri)
         elif op in ("children", "collections", "items", "items_recursive"):
             rels = {"children": {"child"}, "collections": {"child"}, "items": {"item"}}.get(op, set())
             if op == "collections":

@@ -276,8 +276,13 @@ def test_compatibility_profile_has_version_matrix():
 def test_traversal_resilience_profile_has_complete_case_matrix():
     cases = load_cases(ROOT / "fixtures/traversal/cases")
 
-    assert [case.id for case in cases] == [f"T{number:02d}" for number in range(1, 9)]
-    assert {case.operation for case in cases} == {"collections", "collections_tolerant"}
+    assert [case.id for case in cases] == [f"T{number:02d}" for number in range(1, 11)]
+    assert {case.operation for case in cases} == {
+        "collections",
+        "collections_tolerant",
+        "items_recursive",
+        "items_recursive_tolerant",
+    }
     assert all("traversal-resilience-v1" in case.tags for case in cases)
 
 

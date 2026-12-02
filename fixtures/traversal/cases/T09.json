@@ -1,0 +1,1 @@
+{"id":"T09","operation":"items_recursive","uri":"${CATALOGS}/item-mixed/catalog.json","tags":["traversal-resilience-v1","strict","items"],"expected":{"status":"error","error":{"code":"NOT_FOUND"}}}

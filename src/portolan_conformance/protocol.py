@@ -14,6 +14,7 @@ WRITE_OPERATION = "plan_write"
 EDIT_OPERATION = "edit_plan"
 ROUNDTRIP_OPERATION = "roundtrip"
 TOLERANT_COLLECTIONS_OPERATION = "collections_tolerant"
+TOLERANT_ITEMS_OPERATION = "items_recursive_tolerant"
 READ_OPERATIONS = frozenset(
     {
         "inspect",
@@ -32,6 +33,7 @@ OPERATIONS = READ_OPERATIONS | {
     EDIT_OPERATION,
     ROUNDTRIP_OPERATION,
     TOLERANT_COLLECTIONS_OPERATION,
+    TOLERANT_ITEMS_OPERATION,
 }
 VALIDATION_PROFILE_VERSION = "1"
 WRITE_PROFILE_VERSION = "1.1"
@@ -67,7 +69,10 @@ class Case:
             raise ValueError(f"{path}: read cases require uri and no input")
         if data["operation"] == METADATA_VALIDATION_OPERATION:
             validate_metadata_response(data["expected"])
-        if data["operation"] == TOLERANT_COLLECTIONS_OPERATION:
+        if data["operation"] in {
+            TOLERANT_COLLECTIONS_OPERATION,
+            TOLERANT_ITEMS_OPERATION,
+        }:
             validate_traversal_response(data["expected"])
         return cls(
             id=data["id"],
@@ -250,7 +255,7 @@ def validate_traversal_response(response: dict[str, Any]) -> None:
             "UNEXPECTED_DOCUMENT_TYPE",
         }:
             raise ValueError("invalid traversal diagnostic code")
-        if diagnostic["operation"] != "read_child":
+        if diagnostic["operation"] not in {"read_child", "read_item"}:
             raise ValueError("invalid traversal diagnostic operation")
         for field in ("reference", "parent_reference", "message"):
             if not isinstance(diagnostic[field], str) or not diagnostic[field]:

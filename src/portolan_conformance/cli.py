@@ -13,6 +13,7 @@ from .protocol import (
     METADATA_VALIDATION_OPERATION,
     WRITE_OPERATION,
     TOLERANT_COLLECTIONS_OPERATION,
+    TOLERANT_ITEMS_OPERATION,
     load_cases,
     validate_metadata_response,
     validate_write_response,
@@ -111,7 +112,10 @@ def main(argv: list[str] | None = None) -> int:
                         validate_write_response(actual)
                     except (TypeError, ValueError) as exc:
                         raise AdapterFailure(str(exc)) from exc
-                if case.operation == TOLERANT_COLLECTIONS_OPERATION:
+                if case.operation in {
+                    TOLERANT_COLLECTIONS_OPERATION,
+                    TOLERANT_ITEMS_OPERATION,
+                }:
                     try:
                         validate_traversal_response(actual)
                     except (TypeError, ValueError) as exc:
