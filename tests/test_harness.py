@@ -233,6 +233,23 @@ def test_write_profile_v1_2_has_numeric_and_graph_safety_cases():
     assert cases["W37"].input["documents"][0]["document"]["x-large"] == 184467440737095516160
 
 
+def test_write_profile_v1_3_requires_publication_documentation():
+    cases = {case.id: case for case in load_cases(ROOT / "fixtures/writing/cases")}
+
+    assert all(f"W{number:02d}" in cases for number in range(41, 49))
+    assert all(
+        "profile-1.3" in cases[f"W{number:02d}"].tags
+        for number in range(41, 49)
+    )
+    assert all(
+        cases[f"W{number:02d}"].expected == {
+            "status": "error",
+            "error": {"code": "MISSING_REQUIRED_METADATA"},
+        }
+        for number in range(41, 49)
+    )
+
+
 def test_cli_sends_write_profile_version(monkeypatch):
     case = Case.from_path(ROOT / "fixtures/writing/cases/W37.json")
     seen = []
@@ -264,7 +281,7 @@ def test_cli_sends_write_profile_version(monkeypatch):
         )
         == 0
     )
-    assert seen == [(WRITE_OPERATION, "1.2", case.input)]
+    assert seen == [(WRITE_OPERATION, "1.3", case.input)]
 
 
 def test_write_profile_expected_responses_have_valid_shape():
@@ -279,7 +296,7 @@ def test_write_response_rejects_unsafe_or_unsorted_operations():
             {
                 "status": "ok",
                 "result": {
-                    "profile_version": "1.2",
+                    "profile_version": "1.3",
                     "spec_version": "0.3.0",
                     "operations": [{"kind": "put", "key": "../catalog.json", "content": "{}\n"}],
                 },
@@ -291,7 +308,7 @@ def test_write_response_rejects_unsafe_or_unsorted_operations():
             {
                 "status": "ok",
                 "result": {
-                    "profile_version": "1.2",
+                    "profile_version": "1.3",
                     "spec_version": "0.3.0",
                     "operations": [
                         {"kind": "put", "key": "z.json", "content": "{}\n"},

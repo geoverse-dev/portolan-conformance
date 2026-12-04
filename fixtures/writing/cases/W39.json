@@ -2,29 +2,97 @@
   "id": "W39",
   "description": "A cycle in document parent relationships fails preflight",
   "operation": "plan_write",
-  "tags": ["write", "profile-1.2", "graph-topology"],
+  "tags": [
+    "write",
+    "profile-1.2",
+    "graph-topology"
+  ],
   "input": {
     "spec_version": "0.3.0",
     "documents": [
       {
         "key": "catalog.json",
-        "document": {"type": "Catalog", "stac_version": "1.1.0", "id": "root", "title": "Root", "description": "Root", "links": []}
+        "document": {
+          "type": "Catalog",
+          "stac_version": "1.1.0",
+          "id": "root",
+          "title": "Root",
+          "description": "Root",
+          "links": []
+        }
       },
       {
         "key": "a/catalog.json",
         "parent_key": "b/catalog.json",
         "relation": "child",
         "link_title": "A",
-        "document": {"type": "Catalog", "stac_version": "1.1.0", "id": "a", "title": "A", "description": "A", "links": []}
+        "document": {
+          "type": "Catalog",
+          "stac_version": "1.1.0",
+          "id": "a",
+          "title": "A",
+          "description": "A",
+          "links": []
+        }
       },
       {
         "key": "b/catalog.json",
         "parent_key": "a/catalog.json",
         "relation": "child",
         "link_title": "B",
-        "document": {"type": "Catalog", "stac_version": "1.1.0", "id": "b", "title": "B", "description": "B", "links": []}
+        "document": {
+          "type": "Catalog",
+          "stac_version": "1.1.0",
+          "id": "b",
+          "title": "B",
+          "description": "B",
+          "links": []
+        }
+      }
+    ],
+    "documentation": [
+      {
+        "owner_key": "catalog.json",
+        "key": "README.md",
+        "rel": "describedby",
+        "content": "# Root\n\nRoot\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+      },
+      {
+        "owner_key": "catalog.json",
+        "key": "AGENTS.md",
+        "rel": "agents",
+        "content": "# Root agent guidance\n"
+      },
+      {
+        "owner_key": "a/catalog.json",
+        "key": "a/README.md",
+        "rel": "describedby",
+        "content": "# A\n\nA\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+      },
+      {
+        "owner_key": "a/catalog.json",
+        "key": "a/AGENTS.md",
+        "rel": "agents",
+        "content": "# A agent guidance\n"
+      },
+      {
+        "owner_key": "b/catalog.json",
+        "key": "b/README.md",
+        "rel": "describedby",
+        "content": "# B\n\nB\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+      },
+      {
+        "owner_key": "b/catalog.json",
+        "key": "b/AGENTS.md",
+        "rel": "agents",
+        "content": "# B agent guidance\n"
       }
     ]
   },
-  "expected": {"status": "error", "error": {"code": "INVALID_REQUEST"}}
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "INVALID_REQUEST"
+    }
+  }
 }

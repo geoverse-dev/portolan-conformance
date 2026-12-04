@@ -63,6 +63,32 @@
           }
         }
       }
+    ],
+    "documentation": [
+      {
+        "owner_key": "catalog.json",
+        "key": "README.md",
+        "rel": "describedby",
+        "content": "# Demo catalog\n\nA catalog authored in memory.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+      },
+      {
+        "owner_key": "catalog.json",
+        "key": "AGENTS.md",
+        "rel": "agents",
+        "content": "# Demo catalog agent guidance\n"
+      },
+      {
+        "owner_key": "vectors/roads/collection.json",
+        "key": "vectors/roads/README.md",
+        "rel": "describedby",
+        "content": "# Roads\n\nRoad data.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+      },
+      {
+        "owner_key": "vectors/roads/collection.json",
+        "key": "vectors/roads/AGENTS.md",
+        "rel": "agents",
+        "content": "# Roads agent guidance\n"
+      }
     ]
   },
   "tags": [
@@ -72,18 +98,38 @@
   "expected": {
     "status": "ok",
     "result": {
-      "profile_version": "1.2",
+      "profile_version": "1.3",
       "spec_version": "0.3.0",
       "operations": [
         {
           "kind": "put",
+          "key": "AGENTS.md",
+          "content": "# Demo catalog agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "README.md",
+          "content": "# Demo catalog\n\nA catalog authored in memory.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "kind": "put",
           "key": "catalog.json",
-          "content": "{\"description\":\"A catalog authored in memory.\",\"id\":\"demo\",\"links\":[{\"href\":\"vectors/roads/collection.json\",\"rel\":\"child\",\"title\":\"Roads\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Demo catalog\",\"type\":\"Catalog\"}\n"
+          "content": "{\"description\":\"A catalog authored in memory.\",\"id\":\"demo\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"vectors/roads/collection.json\",\"rel\":\"child\",\"title\":\"Roads\",\"type\":\"application/json\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Demo catalog\",\"type\":\"Catalog\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "vectors/roads/AGENTS.md",
+          "content": "# Roads agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "vectors/roads/README.md",
+          "content": "# Roads\n\nRoad data.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "vectors/roads/collection.json",
-          "content": "{\"assets\":{\"data\":{\"href\":\"roads.parquet\",\"roles\":[\"data\"],\"type\":\"application/vnd.apache.parquet\"},\"tiles\":{\"href\":\"roads.pmtiles\",\"roles\":[\"visual\"],\"type\":\"application/vnd.pmtiles\"}},\"description\":\"Road data.\",\"extent\":{\"spatial\":{\"bbox\":[[-59,-38,-58,-37]]},\"temporal\":{\"interval\":[[null,null]]}},\"id\":\"roads\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Roads\",\"type\":\"Collection\"}\n"
+          "content": "{\"assets\":{\"data\":{\"href\":\"roads.parquet\",\"roles\":[\"data\"],\"type\":\"application/vnd.apache.parquet\"},\"tiles\":{\"href\":\"roads.pmtiles\",\"roles\":[\"visual\"],\"type\":\"application/vnd.pmtiles\"}},\"description\":\"Road data.\",\"extent\":{\"spatial\":{\"bbox\":[[-59,-38,-58,-37]]},\"temporal\":{\"interval\":[[null,null]]}},\"id\":\"roads\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Roads\",\"type\":\"Collection\"}\n"
         }
       ]
     }

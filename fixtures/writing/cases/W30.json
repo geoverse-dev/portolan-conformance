@@ -25,6 +25,20 @@
             ]
           }
         }
+      ],
+      "documentation": [
+        {
+          "owner_key": "catalog.json",
+          "key": "README.md",
+          "rel": "describedby",
+          "content": "# Demo\n\nCatalog\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "catalog.json",
+          "key": "AGENTS.md",
+          "rel": "agents",
+          "content": "# Demo agent guidance\n"
+        }
       ]
     }
   },

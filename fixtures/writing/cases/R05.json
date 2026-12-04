@@ -30,13 +30,27 @@
             }
           }
         }
+      ],
+      "documentation": [
+        {
+          "owner_key": "catalog.json",
+          "key": "README.md",
+          "rel": "describedby",
+          "content": "# Demo\n\nCatalog\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "catalog.json",
+          "key": "AGENTS.md",
+          "rel": "agents",
+          "content": "# Demo agent guidance\n"
+        }
       ]
     }
   },
   "expected": {
     "status": "ok",
     "result": {
-      "profile_version": "1.2",
+      "profile_version": "1.3",
       "documents": [
         {
           "key": "catalog.json",
@@ -44,6 +58,16 @@
             "description": "Catalog",
             "id": "demo",
             "links": [
+              {
+                "href": "AGENTS.md",
+                "rel": "agents",
+                "type": "text/markdown"
+              },
+              {
+                "href": "README.md",
+                "rel": "describedby",
+                "type": "text/markdown"
+              },
               {
                 "href": "catalog.json",
                 "rel": "root",
@@ -73,6 +97,16 @@
               }
             }
           }
+        }
+      ],
+      "documentation": [
+        {
+          "key": "AGENTS.md",
+          "content": "# Demo agent guidance\n"
+        },
+        {
+          "key": "README.md",
+          "content": "# Demo\n\nCatalog\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         }
       ]
     }

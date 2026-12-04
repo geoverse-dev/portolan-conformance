@@ -1,1 +1,44 @@
-{"id":"W12","description":"Missing required metadata fails preflight","operation":"plan_write","input":{"spec_version":"0.3.0","documents":[{"key":"catalog.json","document":{"type":"Catalog","stac_version":"1.1.0","id":"missing-title","description":"Missing title","links":[]}}]},"tags":["write-v1","round-1"],"expected":{"status":"error","error":{"code":"MISSING_REQUIRED_METADATA"}}}
+{
+  "id": "W12",
+  "description": "Missing required metadata fails preflight",
+  "operation": "plan_write",
+  "input": {
+    "spec_version": "0.3.0",
+    "documents": [
+      {
+        "key": "catalog.json",
+        "document": {
+          "type": "Catalog",
+          "stac_version": "1.1.0",
+          "id": "missing-title",
+          "description": "Missing title",
+          "links": []
+        }
+      }
+    ],
+    "documentation": [
+      {
+        "owner_key": "catalog.json",
+        "key": "README.md",
+        "rel": "describedby",
+        "content": "# missing-title\n\nMissing title\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+      },
+      {
+        "owner_key": "catalog.json",
+        "key": "AGENTS.md",
+        "rel": "agents",
+        "content": "# missing-title agent guidance\n"
+      }
+    ]
+  },
+  "tags": [
+    "write-v1",
+    "round-1"
+  ],
+  "expected": {
+    "status": "error",
+    "error": {
+      "code": "MISSING_REQUIRED_METADATA"
+    }
+  }
+}

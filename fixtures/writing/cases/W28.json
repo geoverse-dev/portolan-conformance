@@ -279,119 +279,583 @@
             "extent": {}
           }
         }
+      ],
+      "documentation": [
+        {
+          "owner_key": "catalog.json",
+          "key": "README.md",
+          "rel": "describedby",
+          "content": "# Demo\n\nCatalog\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "catalog.json",
+          "key": "AGENTS.md",
+          "rel": "agents",
+          "content": "# Demo agent guidance\n"
+        },
+        {
+          "owner_key": "collections/0/collection.json",
+          "key": "collections/0/README.md",
+          "rel": "describedby",
+          "content": "# Collection 0\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/0/collection.json",
+          "key": "collections/0/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 0 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/1/collection.json",
+          "key": "collections/1/README.md",
+          "rel": "describedby",
+          "content": "# Collection 1\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/1/collection.json",
+          "key": "collections/1/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 1 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/2/collection.json",
+          "key": "collections/2/README.md",
+          "rel": "describedby",
+          "content": "# Collection 2\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/2/collection.json",
+          "key": "collections/2/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 2 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/3/collection.json",
+          "key": "collections/3/README.md",
+          "rel": "describedby",
+          "content": "# Collection 3\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/3/collection.json",
+          "key": "collections/3/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 3 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/4/collection.json",
+          "key": "collections/4/README.md",
+          "rel": "describedby",
+          "content": "# Collection 4\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/4/collection.json",
+          "key": "collections/4/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 4 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/5/collection.json",
+          "key": "collections/5/README.md",
+          "rel": "describedby",
+          "content": "# Collection 5\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/5/collection.json",
+          "key": "collections/5/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 5 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/6/collection.json",
+          "key": "collections/6/README.md",
+          "rel": "describedby",
+          "content": "# Collection 6\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/6/collection.json",
+          "key": "collections/6/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 6 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/7/collection.json",
+          "key": "collections/7/README.md",
+          "rel": "describedby",
+          "content": "# Collection 7\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/7/collection.json",
+          "key": "collections/7/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 7 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/8/collection.json",
+          "key": "collections/8/README.md",
+          "rel": "describedby",
+          "content": "# Collection 8\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/8/collection.json",
+          "key": "collections/8/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 8 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/9/collection.json",
+          "key": "collections/9/README.md",
+          "rel": "describedby",
+          "content": "# Collection 9\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/9/collection.json",
+          "key": "collections/9/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 9 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/10/collection.json",
+          "key": "collections/10/README.md",
+          "rel": "describedby",
+          "content": "# Collection 10\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/10/collection.json",
+          "key": "collections/10/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 10 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/11/collection.json",
+          "key": "collections/11/README.md",
+          "rel": "describedby",
+          "content": "# Collection 11\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/11/collection.json",
+          "key": "collections/11/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 11 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/12/collection.json",
+          "key": "collections/12/README.md",
+          "rel": "describedby",
+          "content": "# Collection 12\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/12/collection.json",
+          "key": "collections/12/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 12 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/13/collection.json",
+          "key": "collections/13/README.md",
+          "rel": "describedby",
+          "content": "# Collection 13\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/13/collection.json",
+          "key": "collections/13/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 13 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/14/collection.json",
+          "key": "collections/14/README.md",
+          "rel": "describedby",
+          "content": "# Collection 14\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/14/collection.json",
+          "key": "collections/14/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 14 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/15/collection.json",
+          "key": "collections/15/README.md",
+          "rel": "describedby",
+          "content": "# Collection 15\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/15/collection.json",
+          "key": "collections/15/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 15 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/16/collection.json",
+          "key": "collections/16/README.md",
+          "rel": "describedby",
+          "content": "# Collection 16\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/16/collection.json",
+          "key": "collections/16/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 16 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/17/collection.json",
+          "key": "collections/17/README.md",
+          "rel": "describedby",
+          "content": "# Collection 17\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/17/collection.json",
+          "key": "collections/17/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 17 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/18/collection.json",
+          "key": "collections/18/README.md",
+          "rel": "describedby",
+          "content": "# Collection 18\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/18/collection.json",
+          "key": "collections/18/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 18 agent guidance\n"
+        },
+        {
+          "owner_key": "collections/19/collection.json",
+          "key": "collections/19/README.md",
+          "rel": "describedby",
+          "content": "# Collection 19\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "collections/19/collection.json",
+          "key": "collections/19/AGENTS.md",
+          "rel": "agents",
+          "content": "# Collection 19 agent guidance\n"
+        }
       ]
     }
   },
   "expected": {
     "status": "ok",
     "result": {
-      "profile_version": "1.2",
+      "profile_version": "1.3",
       "spec_version": "0.3.0",
       "operations": [
         {
           "kind": "put",
+          "key": "AGENTS.md",
+          "content": "# Demo agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "README.md",
+          "content": "# Demo\n\nCatalog\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "kind": "put",
           "key": "catalog.json",
-          "content": "{\"description\":\"Catalog\",\"id\":\"demo\",\"links\":[{\"href\":\"collections/0/collection.json\",\"rel\":\"child\",\"title\":\"Collection 0\",\"type\":\"application/json\"},{\"href\":\"collections/1/collection.json\",\"rel\":\"child\",\"title\":\"Collection 1\",\"type\":\"application/json\"},{\"href\":\"collections/10/collection.json\",\"rel\":\"child\",\"title\":\"Collection 10\",\"type\":\"application/json\"},{\"href\":\"collections/11/collection.json\",\"rel\":\"child\",\"title\":\"Collection 11\",\"type\":\"application/json\"},{\"href\":\"collections/12/collection.json\",\"rel\":\"child\",\"title\":\"Collection 12\",\"type\":\"application/json\"},{\"href\":\"collections/13/collection.json\",\"rel\":\"child\",\"title\":\"Collection 13\",\"type\":\"application/json\"},{\"href\":\"collections/14/collection.json\",\"rel\":\"child\",\"title\":\"Collection 14\",\"type\":\"application/json\"},{\"href\":\"collections/15/collection.json\",\"rel\":\"child\",\"title\":\"Collection 15\",\"type\":\"application/json\"},{\"href\":\"collections/16/collection.json\",\"rel\":\"child\",\"title\":\"Collection 16\",\"type\":\"application/json\"},{\"href\":\"collections/17/collection.json\",\"rel\":\"child\",\"title\":\"Collection 17\",\"type\":\"application/json\"},{\"href\":\"collections/18/collection.json\",\"rel\":\"child\",\"title\":\"Collection 18\",\"type\":\"application/json\"},{\"href\":\"collections/19/collection.json\",\"rel\":\"child\",\"title\":\"Collection 19\",\"type\":\"application/json\"},{\"href\":\"collections/2/collection.json\",\"rel\":\"child\",\"title\":\"Collection 2\",\"type\":\"application/json\"},{\"href\":\"collections/3/collection.json\",\"rel\":\"child\",\"title\":\"Collection 3\",\"type\":\"application/json\"},{\"href\":\"collections/4/collection.json\",\"rel\":\"child\",\"title\":\"Collection 4\",\"type\":\"application/json\"},{\"href\":\"collections/5/collection.json\",\"rel\":\"child\",\"title\":\"Collection 5\",\"type\":\"application/json\"},{\"href\":\"collections/6/collection.json\",\"rel\":\"child\",\"title\":\"Collection 6\",\"type\":\"application/json\"},{\"href\":\"collections/7/collection.json\",\"rel\":\"child\",\"title\":\"Collection 7\",\"type\":\"application/json\"},{\"href\":\"collections/8/collection.json\",\"rel\":\"child\",\"title\":\"Collection 8\",\"type\":\"application/json\"},{\"href\":\"collections/9/collection.json\",\"rel\":\"child\",\"title\":\"Collection 9\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Demo\",\"type\":\"Catalog\"}\n"
+          "content": "{\"description\":\"Catalog\",\"id\":\"demo\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"collections/0/collection.json\",\"rel\":\"child\",\"title\":\"Collection 0\",\"type\":\"application/json\"},{\"href\":\"collections/1/collection.json\",\"rel\":\"child\",\"title\":\"Collection 1\",\"type\":\"application/json\"},{\"href\":\"collections/10/collection.json\",\"rel\":\"child\",\"title\":\"Collection 10\",\"type\":\"application/json\"},{\"href\":\"collections/11/collection.json\",\"rel\":\"child\",\"title\":\"Collection 11\",\"type\":\"application/json\"},{\"href\":\"collections/12/collection.json\",\"rel\":\"child\",\"title\":\"Collection 12\",\"type\":\"application/json\"},{\"href\":\"collections/13/collection.json\",\"rel\":\"child\",\"title\":\"Collection 13\",\"type\":\"application/json\"},{\"href\":\"collections/14/collection.json\",\"rel\":\"child\",\"title\":\"Collection 14\",\"type\":\"application/json\"},{\"href\":\"collections/15/collection.json\",\"rel\":\"child\",\"title\":\"Collection 15\",\"type\":\"application/json\"},{\"href\":\"collections/16/collection.json\",\"rel\":\"child\",\"title\":\"Collection 16\",\"type\":\"application/json\"},{\"href\":\"collections/17/collection.json\",\"rel\":\"child\",\"title\":\"Collection 17\",\"type\":\"application/json\"},{\"href\":\"collections/18/collection.json\",\"rel\":\"child\",\"title\":\"Collection 18\",\"type\":\"application/json\"},{\"href\":\"collections/19/collection.json\",\"rel\":\"child\",\"title\":\"Collection 19\",\"type\":\"application/json\"},{\"href\":\"collections/2/collection.json\",\"rel\":\"child\",\"title\":\"Collection 2\",\"type\":\"application/json\"},{\"href\":\"collections/3/collection.json\",\"rel\":\"child\",\"title\":\"Collection 3\",\"type\":\"application/json\"},{\"href\":\"collections/4/collection.json\",\"rel\":\"child\",\"title\":\"Collection 4\",\"type\":\"application/json\"},{\"href\":\"collections/5/collection.json\",\"rel\":\"child\",\"title\":\"Collection 5\",\"type\":\"application/json\"},{\"href\":\"collections/6/collection.json\",\"rel\":\"child\",\"title\":\"Collection 6\",\"type\":\"application/json\"},{\"href\":\"collections/7/collection.json\",\"rel\":\"child\",\"title\":\"Collection 7\",\"type\":\"application/json\"},{\"href\":\"collections/8/collection.json\",\"rel\":\"child\",\"title\":\"Collection 8\",\"type\":\"application/json\"},{\"href\":\"collections/9/collection.json\",\"rel\":\"child\",\"title\":\"Collection 9\",\"type\":\"application/json\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Demo\",\"type\":\"Catalog\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/0/AGENTS.md",
+          "content": "# Collection 0 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/0/README.md",
+          "content": "# Collection 0\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/0/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-0\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 0\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-0\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 0\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/1/AGENTS.md",
+          "content": "# Collection 1 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/1/README.md",
+          "content": "# Collection 1\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/1/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-1\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 1\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-1\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 1\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/10/AGENTS.md",
+          "content": "# Collection 10 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/10/README.md",
+          "content": "# Collection 10\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/10/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-10\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 10\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-10\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 10\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/11/AGENTS.md",
+          "content": "# Collection 11 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/11/README.md",
+          "content": "# Collection 11\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/11/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-11\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 11\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-11\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 11\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/12/AGENTS.md",
+          "content": "# Collection 12 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/12/README.md",
+          "content": "# Collection 12\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/12/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-12\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 12\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-12\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 12\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/13/AGENTS.md",
+          "content": "# Collection 13 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/13/README.md",
+          "content": "# Collection 13\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/13/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-13\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 13\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-13\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 13\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/14/AGENTS.md",
+          "content": "# Collection 14 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/14/README.md",
+          "content": "# Collection 14\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/14/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-14\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 14\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-14\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 14\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/15/AGENTS.md",
+          "content": "# Collection 15 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/15/README.md",
+          "content": "# Collection 15\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/15/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-15\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 15\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-15\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 15\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/16/AGENTS.md",
+          "content": "# Collection 16 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/16/README.md",
+          "content": "# Collection 16\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/16/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-16\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 16\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-16\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 16\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/17/AGENTS.md",
+          "content": "# Collection 17 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/17/README.md",
+          "content": "# Collection 17\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/17/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-17\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 17\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-17\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 17\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/18/AGENTS.md",
+          "content": "# Collection 18 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/18/README.md",
+          "content": "# Collection 18\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/18/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-18\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 18\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-18\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 18\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/19/AGENTS.md",
+          "content": "# Collection 19 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/19/README.md",
+          "content": "# Collection 19\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/19/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-19\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 19\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-19\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 19\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/2/AGENTS.md",
+          "content": "# Collection 2 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/2/README.md",
+          "content": "# Collection 2\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/2/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-2\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 2\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-2\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 2\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/3/AGENTS.md",
+          "content": "# Collection 3 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/3/README.md",
+          "content": "# Collection 3\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/3/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-3\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 3\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-3\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 3\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/4/AGENTS.md",
+          "content": "# Collection 4 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/4/README.md",
+          "content": "# Collection 4\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/4/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-4\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 4\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-4\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 4\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/5/AGENTS.md",
+          "content": "# Collection 5 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/5/README.md",
+          "content": "# Collection 5\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/5/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-5\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 5\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-5\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 5\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/6/AGENTS.md",
+          "content": "# Collection 6 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/6/README.md",
+          "content": "# Collection 6\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/6/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-6\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 6\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-6\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 6\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/7/AGENTS.md",
+          "content": "# Collection 7 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/7/README.md",
+          "content": "# Collection 7\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/7/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-7\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 7\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-7\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 7\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/8/AGENTS.md",
+          "content": "# Collection 8 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/8/README.md",
+          "content": "# Collection 8\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/8/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-8\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 8\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-8\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 8\",\"type\":\"Collection\"}\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/9/AGENTS.md",
+          "content": "# Collection 9 agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "collections/9/README.md",
+          "content": "# Collection 9\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         },
         {
           "kind": "put",
           "key": "collections/9/collection.json",
-          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-9\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 9\",\"type\":\"Collection\"}\n"
+          "content": "{\"description\":\"Data.\",\"extent\":{},\"id\":\"c-9\",\"license\":\"CC-BY-4.0\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"../../catalog.json\",\"rel\":\"parent\",\"type\":\"application/json\"},{\"href\":\"../../catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"collection.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Collection 9\",\"type\":\"Collection\"}\n"
         }
       ]
     }

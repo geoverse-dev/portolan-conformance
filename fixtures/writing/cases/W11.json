@@ -17,6 +17,20 @@
           "a": 2
         }
       }
+    ],
+    "documentation": [
+      {
+        "owner_key": "catalog.json",
+        "key": "README.md",
+        "rel": "describedby",
+        "content": "# Stable\n\nStable\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+      },
+      {
+        "owner_key": "catalog.json",
+        "key": "AGENTS.md",
+        "rel": "agents",
+        "content": "# Stable agent guidance\n"
+      }
     ]
   },
   "tags": [
@@ -26,13 +40,23 @@
   "expected": {
     "status": "ok",
     "result": {
-      "profile_version": "1.2",
+      "profile_version": "1.3",
       "spec_version": "0.3.0",
       "operations": [
         {
           "kind": "put",
+          "key": "AGENTS.md",
+          "content": "# Stable agent guidance\n"
+        },
+        {
+          "kind": "put",
+          "key": "README.md",
+          "content": "# Stable\n\nStable\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "kind": "put",
           "key": "catalog.json",
-          "content": "{\"a\":2,\"description\":\"Stable\",\"id\":\"stable\",\"links\":[{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Stable\",\"type\":\"Catalog\",\"z\":1}\n"
+          "content": "{\"a\":2,\"description\":\"Stable\",\"id\":\"stable\",\"links\":[{\"href\":\"AGENTS.md\",\"rel\":\"agents\",\"type\":\"text/markdown\"},{\"href\":\"README.md\",\"rel\":\"describedby\",\"type\":\"text/markdown\"},{\"href\":\"catalog.json\",\"rel\":\"root\",\"type\":\"application/json\"},{\"href\":\"catalog.json\",\"rel\":\"self\",\"type\":\"application/json\"}],\"stac_extensions\":[\"https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json\"],\"stac_version\":\"1.1.0\",\"title\":\"Stable\",\"type\":\"Catalog\",\"z\":1}\n"
         }
       ]
     }

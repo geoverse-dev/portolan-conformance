@@ -18,6 +18,20 @@
             "description": "Missing title"
           }
         }
+      ],
+      "documentation": [
+        {
+          "owner_key": "catalog.json",
+          "key": "README.md",
+          "rel": "describedby",
+          "content": "# demo\n\nMissing title\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "catalog.json",
+          "key": "AGENTS.md",
+          "rel": "agents",
+          "content": "# demo agent guidance\n"
+        }
       ]
     }
   },

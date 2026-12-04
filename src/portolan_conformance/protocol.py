@@ -36,7 +36,7 @@ OPERATIONS = READ_OPERATIONS | {
     TOLERANT_ITEMS_OPERATION,
 }
 VALIDATION_PROFILE_VERSION = "1"
-WRITE_PROFILE_VERSION = "1.2"
+WRITE_PROFILE_VERSION = "1.3"
 TRAVERSAL_PROFILE_VERSION = "1"
 
 
@@ -173,7 +173,7 @@ def validate_write_response(response: dict[str, Any]) -> None:
     if result["profile_version"] != WRITE_PROFILE_VERSION:
         raise ValueError("unsupported write profile version")
     if result["spec_version"] != "0.3.0":
-        raise ValueError("Write Profile v1.2 supports spec version 0.3.0")
+        raise ValueError("Write Profile v1.3 supports spec version 0.3.0")
     operations = result["operations"]
     if not isinstance(operations, list):
         raise TypeError("operations must be an array")

@@ -51,13 +51,39 @@
             }
           }
         }
+      ],
+      "documentation": [
+        {
+          "owner_key": "catalog.json",
+          "key": "README.md",
+          "rel": "describedby",
+          "content": "# Demo\n\nBefore\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "catalog.json",
+          "key": "AGENTS.md",
+          "rel": "agents",
+          "content": "# Demo agent guidance\n"
+        },
+        {
+          "owner_key": "roads/collection.json",
+          "key": "roads/README.md",
+          "rel": "describedby",
+          "content": "# Roads\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "owner_key": "roads/collection.json",
+          "key": "roads/AGENTS.md",
+          "rel": "agents",
+          "content": "# Roads agent guidance\n"
+        }
       ]
     }
   },
   "expected": {
     "status": "ok",
     "result": {
-      "profile_version": "1.2",
+      "profile_version": "1.3",
       "documents": [
         {
           "key": "catalog.json",
@@ -66,10 +92,20 @@
             "id": "demo",
             "links": [
               {
+                "href": "AGENTS.md",
+                "rel": "agents",
+                "type": "text/markdown"
+              },
+              {
                 "href": "roads/collection.json",
                 "rel": "child",
-                "type": "application/json",
-                "title": "Roads"
+                "title": "Roads",
+                "type": "application/json"
+              },
+              {
+                "href": "README.md",
+                "rel": "describedby",
+                "type": "text/markdown"
               },
               {
                 "href": "catalog.json",
@@ -118,6 +154,16 @@
             "license": "CC-BY-4.0",
             "links": [
               {
+                "href": "AGENTS.md",
+                "rel": "agents",
+                "type": "text/markdown"
+              },
+              {
+                "href": "README.md",
+                "rel": "describedby",
+                "type": "text/markdown"
+              },
+              {
                 "href": "../catalog.json",
                 "rel": "parent",
                 "type": "application/json"
@@ -140,6 +186,24 @@
             "title": "Roads",
             "type": "Collection"
           }
+        }
+      ],
+      "documentation": [
+        {
+          "key": "AGENTS.md",
+          "content": "# Demo agent guidance\n"
+        },
+        {
+          "key": "README.md",
+          "content": "# Demo\n\nBefore\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
+        },
+        {
+          "key": "roads/AGENTS.md",
+          "content": "# Roads agent guidance\n"
+        },
+        {
+          "key": "roads/README.md",
+          "content": "# Roads\n\nData.\n\nLicense: See the catalog metadata.\n\nSource: See the catalog metadata.\n"
         }
       ]
     }

@@ -45,8 +45,8 @@ The [Traversal Resilience Profile v1](docs/traversal-resilience-profile.md)
 checks strict failure and explicit tolerant traversal with partial results.
 The [Compatibility Profile v1](docs/compatibility-profile.md) protects read behavior across Portolan 0.2.0 and 0.3.0 documents.
 
-The [SDK Write Profile v1.2](docs/write-profile.md) defines storage-independent authoring plans.
-Its 48 cases cover planning, editing, structural links, numeric fidelity, graph safety, documentation, and round trips
+The [SDK Write Profile v1.3](docs/write-profile.md) defines storage-independent authoring plans.
+Its 56 cases cover planning, editing, structural links, numeric fidelity, graph safety, required documentation, and round trips.
 for Portolan 0.3.0.
 
 [Known SDKs](docs/known-sdks.md) lists current implementations and their conformance commands.
