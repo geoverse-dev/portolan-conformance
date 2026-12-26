@@ -4,6 +4,13 @@
 
 - No unreleased changes.
 
+## 0.8.0 — 2026-12-26
+
+- Add Write Profile v1.3 with required `README.md` and `AGENTS.md` publication
+  sidecars.
+- Add cases W41–W48 for missing, empty, malformed, and valid sidecar content.
+- Keep permissive read behavior separate from strict publication planning.
+
 ## 0.7.0 — 2026-12-02
 
 - Add Write Profile v1.2 with numeric fidelity and graph safety cases W37–W40.
