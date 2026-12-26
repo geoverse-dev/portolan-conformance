@@ -10,15 +10,16 @@ Each SDK pins a conformance revision in its own CI workflow.
 
 ## SDK status
 
-The following release candidates use the `v0.4.0` contract.
+Python and Java use the current `v0.8.0` contract.
+TypeScript, Rust, and C remain on `v0.7.0` until their next release candidates.
 
-| SDK | Revision | Read | Resource resolution | Compatibility | Write | Metadata validation | Local command |
-|---|---|---:|---:|---:|---:|---:|---|
-| [`portolan-python`](https://github.com/geoverse-dev/portolan-python) | `v1.0.0rc4` | 31/31 | 12/12 | 6/6 | 44/44 | Use Rashid | `make check-conformance` |
-| [`portolan-java`](https://github.com/geoverse-dev/portolan-java) | `v1.0.0-RC3` | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make check-conformance` |
-| [`portolan-typescript`](https://github.com/geoverse-dev/portolan-typescript) | `v1.0.0-rc.1` | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make conformance` |
-| [`portolan-rust`](https://github.com/geoverse-dev/portolan-rust) | `v1.0.0-rc.1` | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make conformance` |
-| [`portolan-c`](https://github.com/geoverse-dev/portolan-c) | `v1.0.0-rc.1` | 31/31 | 12/12 | 6/6 | 44/44 | 8/8 | `make conformance` |
+| SDK | Revision | Contract | Read | Resource resolution | Compatibility | Write | Traversal | Metadata validation | Local command |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| [`portolan-python`](https://github.com/geoverse-dev/portolan-python) | `v1.0.0rc6` | `v0.8.0` | 31/31 | 12/12 | 6/6 | 56/56 | 10/10 | Use Rashid | `make check-conformance` |
+| [`portolan-java`](https://github.com/geoverse-dev/portolan-java) | `v1.0.0-RC6` | `v0.8.0` | 31/31 | 12/12 | 6/6 | 56/56 | 10/10 | 8/8 | `make check-conformance` |
+| [`portolan-typescript`](https://github.com/geoverse-dev/portolan-typescript) | `v1.0.0-rc.3` | `v0.7.0` | 31/31 | 12/12 | 6/6 | 48/48 | 10/10 | 8/8 | `make conformance` |
+| [`portolan-rust`](https://github.com/geoverse-dev/portolan-rust) | `v1.0.0-rc.2` | `v0.7.0` | 31/31 | 12/12 | 6/6 | 48/48 | 10/10 | 8/8 | `make conformance` |
+| [`portolan-c`](https://github.com/geoverse-dev/portolan-c) | `v1.0.0-rc.2` | `v0.7.0` | 31/31 | 12/12 | 6/6 | 48/48 | 10/10 | 8/8 | `make conformance` |
 
 A profile pass applies only to the cases in the pinned conformance revision.
 It does not prove full Portolan catalog conformance.
@@ -27,14 +28,15 @@ Use [`rashid`](https://github.com/portolan-sdi/rashid) to validate a catalog.
 ## Validate portolan-python
 
 Install the SDK development dependencies.
-The Make target downloads `portolan-conformance` version `v0.4.0` with `uvx`.
+The Make target downloads `portolan-conformance` version `v0.8.0` with `uvx`.
 Then it runs:
 
 ```bash
 make check-conformance
 ```
 
-The target runs Read, Resource Resolution, Compatibility, and Write profiles through
+The target runs Read, Resource Resolution, Compatibility, Write, and Traversal
+Resilience profiles through
 `tests/conformance_adapter.py`.
 It writes one JSON report for each profile.
 
@@ -45,7 +47,7 @@ Compatibility has six Portolan 0.2.0 and 0.3.0 read cases.
 Write Profile v1.3 has 56 cases.
 It covers deterministic plans, round trips, complete structural links, and
 required caller-managed `README.md` and `AGENTS.md` files for every catalog and
-collection. The listed SDK releases predate v1.3 unless their row states otherwise.
+collection. Python `v1.0.0rc6` and Java `v1.0.0-RC6` implement this profile.
 Neither profile validates a catalog against the Portolan specification.
 Python applications use Rashid for normative validation.
 `portolan-python` does not duplicate Rashid's rules.
@@ -57,6 +59,7 @@ make check-conformance-read
 make check-conformance-resource-resolution
 make check-conformance-compatibility
 make check-conformance-write
+make check-conformance-traversal-resilience
 ```
 
 Override the runner or report path when required:
@@ -68,19 +71,19 @@ make check-conformance \
   CONFORMANCE_WRITE_REPORT=/tmp/portolan-python-write.json
 ```
 
-`make check-conformance-all` is an explicit alias for the same four-profile check.
+`make check-conformance-all` is an explicit alias for the same five-profile check.
 
 ## Validate portolan-java
 
 Install Java 17 and Maven.
-The Make target downloads `portolan-conformance` version `v0.4.0` with `uvx`.
+The Make target downloads `portolan-conformance` version `v0.8.0` with `uvx`.
 Then it runs:
 
 ```bash
 make check-conformance
 ```
 
-The target builds the test adapter and runs all five supported profiles.
+The target builds the test adapter and runs all six supported profiles.
 It writes these reports:
 
 - `target/portolan-conformance-read.json`
@@ -88,6 +91,7 @@ It writes these reports:
 - `target/portolan-conformance-compatibility.json`
 - `target/portolan-conformance-metadata.json`
 - `target/portolan-conformance-write.json`
+- `target/portolan-conformance-traversal-resilience.json`
 
 Use the individual targets to run one profile:
 
@@ -97,6 +101,7 @@ make check-conformance-resource-resolution
 make check-conformance-compatibility
 make check-conformance-metadata
 make check-conformance-write
+make check-conformance-traversal-resilience
 ```
 
 Override the runner when required:
@@ -106,11 +111,11 @@ make check-conformance \
   CONFORMANCE='uv run --project ../portolan-conformance portolan-conformance'
 ```
 
-`make check-conformance-all` is an explicit alias for the same five-profile check.
+`make check-conformance-all` is an explicit alias for the same six-profile check.
 
 ## Validate the TypeScript, Rust, and C releases
 
-The SDK release candidates pin the `v0.4.0` contract.
+These release candidates still pin the `v0.7.0` contract.
 
 Run the complete TypeScript, Rust, or C contract:
 
@@ -118,19 +123,19 @@ Run the complete TypeScript, Rust, or C contract:
 make conformance
 ```
 
-Each command runs all five profiles. The C adapter invokes the exported C ABI.
-The C implementation delegates domain behavior to `portolan-rust 1.0.0-rc.1`
+Each command runs all six profiles. The C adapter invokes the exported C ABI.
+The C implementation delegates domain behavior to `portolan-rust 1.0.0-rc.2`
 from crates.io.
 
 Install the published packages with:
 
 ```bash
 npm install @geoverse-dev/portolan@next
-cargo add portolan-rust@1.0.0-rc.1
+cargo add portolan-rust@1.0.0-rc.2
 ```
 
 Portolan C publishes a Linux x86-64 archive from its
-[`v1.0.0-rc.1` release](https://github.com/geoverse-dev/portolan-c/releases/tag/v1.0.0-rc.1).
+[`v1.0.0-rc.2` release](https://github.com/geoverse-dev/portolan-c/releases/tag/v1.0.0-rc.2).
 Run Conformance from the corresponding tagged source checkout because adapters
 and test fixtures are development tools, not SDK runtime dependencies.
 
