@@ -10,15 +10,15 @@ Each SDK pins a conformance revision in its own CI workflow.
 
 ## SDK status
 
-Python, Java, and TypeScript use the current `v0.8.0` contract.
-Rust and C remain on `v0.7.0` until their next release candidates.
+Python, Java, TypeScript, and Rust use the current `v0.8.0` contract.
+C remains on `v0.7.0` until its next release candidate.
 
 | SDK | Revision | Contract | Read | Resource resolution | Compatibility | Write | Traversal | Metadata validation | Local command |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | [`portolan-python`](https://github.com/geoverse-dev/portolan-python) | `v1.0.0rc6` | `v0.8.0` | 31/31 | 12/12 | 6/6 | 56/56 | 10/10 | Use Rashid | `make check-conformance` |
 | [`portolan-java`](https://github.com/geoverse-dev/portolan-java) | `v1.0.0-RC6` | `v0.8.0` | 31/31 | 12/12 | 6/6 | 56/56 | 10/10 | 8/8 | `make check-conformance` |
 | [`portolan-typescript`](https://github.com/geoverse-dev/portolan-typescript) | `v1.0.0-rc.4` | `v0.8.0` | 31/31 | 12/12 | 6/6 | 56/56 | 10/10 | 8/8 | `make conformance` |
-| [`portolan-rust`](https://github.com/geoverse-dev/portolan-rust) | `v1.0.0-rc.2` | `v0.7.0` | 31/31 | 12/12 | 6/6 | 48/48 | 10/10 | 8/8 | `make conformance` |
+| [`portolan-rust`](https://github.com/geoverse-dev/portolan-rust) | `v1.0.0-rc.3` | `v0.8.0` | 31/31 | 12/12 | 6/6 | 56/56 | 10/10 | 8/8 | `make conformance` |
 | [`portolan-c`](https://github.com/geoverse-dev/portolan-c) | `v1.0.0-rc.2` | `v0.7.0` | 31/31 | 12/12 | 6/6 | 48/48 | 10/10 | 8/8 | `make conformance` |
 
 A profile pass applies only to the cases in the pinned conformance revision.
@@ -47,8 +47,8 @@ Compatibility has six Portolan 0.2.0 and 0.3.0 read cases.
 Write Profile v1.3 has 56 cases.
 It covers deterministic plans, round trips, complete structural links, and
 required caller-managed `README.md` and `AGENTS.md` files for every catalog and
-collection. Python `v1.0.0rc6`, Java `v1.0.0-RC6`, and TypeScript
-`v1.0.0-rc.4` implement this profile.
+collection. Python `v1.0.0rc6`, Java `v1.0.0-RC6`, TypeScript
+`v1.0.0-rc.4`, and Rust `v1.0.0-rc.3` implement this profile.
 Neither profile validates a catalog against the Portolan specification.
 Python applications use Rashid for normative validation.
 `portolan-python` does not duplicate Rashid's rules.
@@ -130,25 +130,35 @@ Install the published package with:
 npm install @geoverse-dev/portolan@next
 ```
 
-## Validate the Rust and C releases
+## Validate the Rust release
 
-These release candidates still pin the `v0.7.0` contract.
+Rust `v1.0.0-rc.3` pins the `v0.8.0` contract.
 
-Run the complete Rust or C contract:
+Run its complete contract:
 
 ```bash
 make conformance
 ```
 
-Each command runs all six profiles. The C adapter invokes the exported C ABI.
-The C implementation delegates domain behavior to `portolan-rust 1.0.0-rc.2`
-from crates.io.
-
-Install the published packages with:
+Install the published crate with:
 
 ```bash
-cargo add portolan-rust@1.0.0-rc.2
+cargo add portolan-rust@1.0.0-rc.3
 ```
+
+## Validate the C release
+
+This release candidate still pins the `v0.7.0` contract.
+
+Run the complete C contract:
+
+```bash
+make conformance
+```
+
+The command runs all six profiles. The C adapter invokes the exported C ABI.
+The C implementation delegates domain behavior to `portolan-rust 1.0.0-rc.2`
+from crates.io.
 
 Portolan C publishes a Linux x86-64 archive from its
 [`v1.0.0-rc.2` release](https://github.com/geoverse-dev/portolan-c/releases/tag/v1.0.0-rc.2).
