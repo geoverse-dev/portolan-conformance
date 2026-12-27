@@ -24,6 +24,16 @@ A profile pass applies only to the cases in the pinned conformance revision.
 It does not prove full Portolan catalog conformance.
 Use [`rashid`](https://github.com/portolan-sdi/rashid) to validate a catalog.
 
+## Cross-SDK acceptance checkpoint
+
+[`portolan-sdk-acceptance v0.1.0`](https://github.com/geoverse-dev/portolan-sdk-acceptance/releases/tag/v0.1.0)
+records the first versioned cross-SDK checkpoint for this matrix. It pins all
+five SDK revisions in the table to Conformance `v0.8.0`. Its central workflow
+passed 607 applicable cases with no failures on December 26, 2026.
+
+Acceptance is an internal orchestration tool. It is not published as a package,
+does not define normative behavior, and does not replace Conformance or Rashid.
+
 ## Validate portolan-python
 
 Install the SDK development dependencies.
